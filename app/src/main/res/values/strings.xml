@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rakshi Assistant</string>
+    <string name="tile_pause">Pause wake word</string>
+    <string name="tile_drawask">Draw to ask</string>
+    <string name="accessibility_description">Lets the assistant read the screen and tap for you when you ask it to.</string>
+</resources>
