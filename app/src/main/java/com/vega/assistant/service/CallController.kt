@@ -118,7 +118,7 @@ object CallController {
         val details = primary.details
         val number = runCatching { details?.handle?.schemeSpecificPart }.getOrNull().orEmpty()
         val name = if (number.isBlank()) null else CallVoice.contactName(context, number.filter { it.isDigit() || it == '+' })
-        val isConference = details?.can(Call.Details.CAPABILITY_CONFERENCE_CALL) == true || primary.children.isNotEmpty()
+        val isConference = details?.can(Call.Details.CAPABILITY_MANAGE_CONFERENCE) == true || primary.children.isNotEmpty()
         val title = when {
             isConference -> "Conference call"
             name != null -> name
@@ -144,7 +144,7 @@ object CallController {
             canSwap = (live.size > 1 && held.isNotEmpty()) || details?.can(Call.Details.CAPABILITY_SWAP_CONFERENCE) == true,
             isVideo = VideoProfile.isVideo(videoState),
             canVideo = VideoProfile.isVideo(videoState) ||
-                details?.can(Call.Details.CAPABILITY_CAN_UPGRADE_TO_VIDEO) == true,
+                details?.can(Call.Details.CAPABILITY_SUPPORTS_VT_LOCAL_BIDIRECTIONAL) == true,
             callCount = live.size,
             waiting = calls.any { it.state == Call.STATE_RINGING }
         )
