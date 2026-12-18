@@ -424,7 +424,7 @@ class NexaInCallService : InCallService() {
     fun requestVideoNow(): Boolean {
         val c = activeCall() ?: return false
         if (android.telecom.VideoProfile.isVideo(c.details?.videoState ?: 0)) return true
-        if (c.details?.can(Call.Details.CAPABILITY_CAN_UPGRADE_TO_VIDEO) != true) return false
+        if (c.details?.can(Call.Details.CAPABILITY_SUPPORTS_VT_LOCAL_BIDIRECTIONAL) != true) return false
         val vc = c.videoCall ?: return false
         return runCatching {
             vc.sendSessionModifyRequest(android.telecom.VideoProfile(android.telecom.VideoProfile.STATE_BIDIRECTIONAL))
